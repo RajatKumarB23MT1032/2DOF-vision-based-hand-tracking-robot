@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<robot name="two_link_arm">
+  <link name="world"/>
+  <link name="base_box">
+    <visual>
+      <origin xyz="0 0 -0.06"/>
+      <geometry><box size="0.12 0.12 0.12"/></geometry>
+    </visual>
+  </link>
+  <link name="base_link"/>
+  <link name="link1">
+    <visual>
+      <origin xyz="0 0.06 0"/>
+      <geometry><box size="0.02 0.12 0.01"/></geometry>
+    </visual>
+  </link>
+  <link name="link2">
+    <visual>
+      <origin xyz="0.05 0 0"/>
+      <geometry><box size="0.10 0.01 0.02"/></geometry>
+    </visual>
+  </link>
+  <link name="ee_link"/>
+  <link name="camera_color_optical_frame"/>
+
+  <joint name="box_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_box"/>
+  </joint>
+  <joint name="base_fixed" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="10" velocity="1.0"/>
+  </joint>
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0.12 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="10" velocity="1.0"/>
+  </joint>
+  <joint name="ee_joint" type="fixed">
+    <parent link="link2"/>
+    <child link="ee_link"/>
+    <origin xyz="0.10 0 0"/>
+  </joint>
+  <joint name="camera_mount" type="fixed">
+    <parent link="link2"/>
+    <child link="camera_color_optical_frame"/>
+    <origin xyz="CAM_XYZ" rpy="CAM_RPY"/>
+  </joint>
+</robot>

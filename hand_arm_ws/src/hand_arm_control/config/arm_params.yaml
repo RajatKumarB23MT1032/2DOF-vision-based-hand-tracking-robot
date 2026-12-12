@@ -1,0 +1,44 @@
+hand_tracker:
+  ros__parameters:
+    serial_no: ''
+    width: 640
+    height: 480
+    fps: 30
+    show_image: false
+    use_palm_center: true
+    depth_filters: true
+    high_density_preset: true
+    model_complexity: 0
+    detection_confidence: 0.6
+    tracking_confidence: 0.5
+    frame_id: camera_color_optical_frame
+
+arm_controller:
+  ros__parameters:
+    link1: 0.12
+    link2: 0.10
+    joint_names: [joint1, joint2]
+    joint_min_deg: [-90.0, -90.0]
+    joint_max_deg: [90.0, 90.0]
+    max_joint_speed_deg: 30.0
+    filter_alpha: 0.3
+    deadband_deg: 0.5
+    rate_hz: 20.0
+    camera_mount_xyz: [0.08, 0.02, 0.0]
+    tracking_mode: look_at
+    camera_mount_rpy_deg: [-90.0, 0.0, -90.0]
+    height_gain: 0.5
+    sphere_tolerance: 0.05
+    max_feedback_gap: 0.3
+    min_hand_depth: 0.35
+    max_hand_depth: 1.2
+    start_enabled: false
+
+serial_bridge:
+  ros__parameters:
+    port: /dev/arduino_mega
+    baud: 115200
+    joint_names: [joint1, joint2]
+    joint_sign: [1.0, 1.0]
+    joint_offset_deg: [0.0, 0.0]
+    send_rate_hz: 10.0
